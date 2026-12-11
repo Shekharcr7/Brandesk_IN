@@ -34,3 +34,4 @@ backend/.pytest_cache/
 Thumbs.db
 .vscode/
 .idea/
+.neon

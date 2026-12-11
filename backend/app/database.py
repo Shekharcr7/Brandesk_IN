@@ -5,11 +5,20 @@ from .config import DATABASE_URL, ALLOW_SQLITE_FALLBACK, BASE_DIR
 
 logger = logging.getLogger("brandesk.db")
 
+def _normalize_pg_url(url: str) -> str:
+    if url.startswith("postgres://"):
+        return "postgresql+psycopg://" + url[len("postgres://"):]
+    if url.startswith("postgresql://"):
+        return "postgresql+psycopg://" + url[len("postgresql://"):]
+    return url
+
+
 def _create_engine():
     if DATABASE_URL.startswith("sqlite"):
         return create_engine(DATABASE_URL, connect_args={"check_same_thread": False})
 
-    pg_engine = create_engine(DATABASE_URL, pool_pre_ping=True)
+    pg_url = _normalize_pg_url(DATABASE_URL)
+    pg_engine = create_engine(pg_url, pool_pre_ping=True)
     try:
         with pg_engine.connect() as conn:
             conn.execute(text("SELECT 1"))
