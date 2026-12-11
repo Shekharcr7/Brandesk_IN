@@ -8,9 +8,12 @@ load_dotenv(ROOT_DIR / ".env.local", override=True)
 load_dotenv(ROOT_DIR / ".env", override=False)
 load_dotenv(BASE_DIR / ".env", override=False)
 
-DATABASE_URL = os.getenv(
-    "DATABASE_URL",
-    "postgresql+psycopg://postgres:postgres@localhost:5432/brandesk",
+DATABASE_URL = (
+    os.getenv("DATABASE_URL")
+    or os.getenv("NEON_DATABASE_URL")
+    or os.getenv("POSTGRES_URL")
+    or os.getenv("DATABASE_URL_UNPOOLED")
+    or "postgresql+psycopg://postgres:postgres@localhost:5432/brandesk"
 )
 ALLOW_SQLITE_FALLBACK = os.getenv("ALLOW_SQLITE_FALLBACK", "true").lower() == "true"
 ADMIN_API_KEY = os.getenv("ADMIN_API_KEY", "brandesk-dev-admin-key")
