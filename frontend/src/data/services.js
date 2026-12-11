@@ -5,7 +5,7 @@ export const SERVICE_CATEGORIES = [
     shortTitle: 'Branding & Design',
     tagline: 'Clear visual identities and print-ready stationery built for everyday business use.',
     description:
-      'We design logos, brochures, pamphlets, and visiting cards that help customers recognize your business immediately—whether on a shopfront, a folded handout, or a phone screen.',
+      'We design logos, brochures, pamphlets, and visiting cards that help customers recognize your business immediately whether on a shopfront, a folded handout, or a phone screen.',
     iconName: 'Palette',
     accent: '#FF5A36',
     services: [
@@ -200,7 +200,7 @@ export const SERVICE_CATEGORIES = [
     shortTitle: 'Media Production',
     tagline: 'Clear promotional business videos built for websites, WhatsApp, and social feeds.',
     description:
-      'We plan, edit, and package short business video promos—combining crisp motion titles, product highlights, and clear calls to action.',
+      'We plan, edit, and package short business video promos combining crisp motion titles, product highlights, and clear calls to action.',
     iconName: 'Video',
     accent: '#D97706',
     services: [

@@ -24,7 +24,7 @@ export default function ServicesOverviewPage() {
             </h1>
             <p className="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl">
               From a single visiting card or storefront board to a full website,
-              SEO campaign, or custom mobile app—explore each category below.
+              SEO campaign, or custom mobile app explore each category below.
             </p>
           </RevealSection>
         </div>
@@ -39,9 +39,8 @@ export default function ServicesOverviewPage() {
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
                   {/* Visual Specimen */}
                   <div
-                    className={`lg:col-span-5 rounded-2xl border border-slate-200 overflow-hidden bg-white ${
-                      reverse ? 'lg:order-2' : ''
-                    }`}
+                    className={`lg:col-span-5 rounded-2xl border border-slate-200 overflow-hidden bg-white ${reverse ? 'lg:order-2' : ''
+                      }`}
                   >
                     <VisualMockup categorySlug={cat.slug} />
                   </div>

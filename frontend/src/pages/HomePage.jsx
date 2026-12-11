@@ -30,10 +30,10 @@ export default function HomePage() {
     shouldReduce
       ? {}
       : {
-          initial: { opacity: 0, y: 16 },
-          animate: { opacity: 1, y: 0 },
-          transition: { duration: 0.5, delay, ease: [0.22, 1, 0.36, 1] },
-        };
+        initial: { opacity: 0, y: 16 },
+        animate: { opacity: 1, y: 0 },
+        transition: { duration: 0.5, delay, ease: [0.22, 1, 0.36, 1] },
+      };
 
   return (
     <>
@@ -66,7 +66,7 @@ export default function HomePage() {
                 className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl"
               >
                 From logos, visiting cards, and outdoor signage to responsive
-                websites, SEO, mobile apps, and business video promos—Brandesk
+                websites, SEO, mobile apps, and business video promos. Brandesk
                 helps businesses communicate clearly and stay on budget.
               </motion.p>
 
@@ -115,11 +115,10 @@ export default function HomePage() {
                       key={cat.slug}
                       type="button"
                       onClick={() => setActiveDisciplineIndex(idx)}
-                      className={`whitespace-nowrap rounded-full px-3 py-1 text-xs font-medium transition cursor-pointer ${
-                        idx === activeDisciplineIndex
-                          ? 'bg-[#0F172A] text-white'
-                          : 'text-slate-600 hover:bg-slate-100'
-                      }`}
+                      className={`whitespace-nowrap rounded-full px-3 py-1 text-xs font-medium transition cursor-pointer ${idx === activeDisciplineIndex
+                        ? 'bg-[#0F172A] text-white'
+                        : 'text-slate-600 hover:bg-slate-100'
+                        }`}
                     >
                       {cat.shortTitle}
                     </button>

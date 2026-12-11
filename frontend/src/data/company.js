@@ -10,7 +10,7 @@ export const COMPANY = {
   email: 'mail@brandesk.in',
   emailHref: 'mailto:mail@brandesk.in',
   summary:
-    'Brandesk brings branding, print production, digital marketing, and software development together in one team—helping businesses launch faster on clear budgets.',
+    'Brandesk brings branding, print production, digital marketing, and software development together in one team helping businesses launch faster on clear budgets.',
   philosophy:
     'We listen carefully before we design or write code. Our focus is simple: commit honestly, work with eco-conscious print practices, and deliver work that stands up to daily business use.',
   mission: {
@@ -86,7 +86,7 @@ export const PROCESS_STEPS = [
     step: '04',
     title: 'Deliver & Maintain',
     description:
-      'We hand over print-ready files, finished signage, or live digital platforms on schedule—and stay available as you grow.',
+      'We hand over print-ready files, finished signage, or live digital platforms on schedule and stay available as you grow.',
   },
 ];
 

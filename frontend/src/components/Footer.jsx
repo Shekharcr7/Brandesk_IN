@@ -209,7 +209,7 @@ export default function Footer() {
         <div className="pt-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-5 text-xs text-slate-400">
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
             <p className="text-slate-300">
-              © {year} {COMPANY.name}. All rights reserved.
+              © {year} {COMPANY.name} sample create by <a className='text-blue-400' href="https://portfolio-phzg.vercel.app">Chandra Shekhar</a>. All rights reserved.
             </p>
             <span className="hidden sm:inline text-slate-700">|</span>
             <span>{COMPANY.tagline}</span>
