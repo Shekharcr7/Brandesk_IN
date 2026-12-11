@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --color-cream: #FAF9F6;
+  --color-ink: #0F172A;
+  --color-ink-muted: #475569;
+  --color-brand-blue: #006DB6;
+  --color-brand-amber: #F59E0B;
+  --color-accent: #FF5A36;
+  --color-accent-hover: #E64825;
+  --color-surface: #FFFFFF;
+  --color-surface-alt: #F1F5F9;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid #006DB6;
+    outline-offset: 2px;
+  }
+}
+
+.heading-hero {
+  font-size: clamp(2.15rem, 4.4vw, 3.65rem);
+  line-height: 1.09;
+  letter-spacing: -0.03em;
+}
+
+.heading-section {
+  font-size: clamp(1.65rem, 2.8vw, 2.45rem);
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+}
+
+.link-underline {
+  position: relative;
+  display: inline-block;
+}
+
+.link-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1.5px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.link-underline:hover::after,
+.link-underline:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .link-underline::after {
+    transition: none;
+  }
+}

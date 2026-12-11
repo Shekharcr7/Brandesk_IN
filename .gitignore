@@ -1,0 +1,36 @@
+# Dependencies & virtual environments
+node_modules/
+frontend/node_modules/
+backend/.venv/
+.venv/
+venv/
+
+# Build outputs
+frontend/dist/
+dist/
+build/
+
+# Environment & secrets
+.env
+backend/.env
+frontend/.env
+*.local
+
+# Databases & local uploads
+*.db
+*.sqlite
+*.sqlite3
+backend/brandesk_local.db
+backend/uploads/
+
+# Python caches & test artifacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+backend/.pytest_cache/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
