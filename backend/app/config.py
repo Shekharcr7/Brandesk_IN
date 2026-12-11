@@ -15,6 +15,7 @@ DATABASE_URL = (
     or os.getenv("DATABASE_URL_UNPOOLED")
     or "postgresql+psycopg://postgres:postgres@localhost:5432/brandesk"
 )
+DEMO_MODE = os.getenv("DEMO_MODE", "true").lower() == "true"
 ALLOW_SQLITE_FALLBACK = os.getenv("ALLOW_SQLITE_FALLBACK", "true").lower() == "true"
 ADMIN_API_KEY = os.getenv("ADMIN_API_KEY", "brandesk-dev-admin-key")
 CORS_ORIGINS = [
@@ -35,8 +36,8 @@ SMTP_HOST = os.getenv("SMTP_HOST", "")
 SMTP_PORT = int(os.getenv("SMTP_PORT", "587"))
 SMTP_USER = os.getenv("SMTP_USER", "")
 SMTP_PASSWORD = os.getenv("SMTP_PASSWORD", "")
-NOTIFY_EMAIL_TO = os.getenv("NOTIFY_EMAIL_TO", "mail@brandesk.in")
+NOTIFY_EMAIL_TO = os.getenv("NOTIFY_EMAIL_TO", "")
 
 WHATSAPP_API_URL = os.getenv("WHATSAPP_API_URL", "")
 WHATSAPP_API_TOKEN = os.getenv("WHATSAPP_API_TOKEN", "")
-WHATSAPP_RECIPIENT_PHONE = os.getenv("WHATSAPP_RECIPIENT_PHONE", "919985886393")
+WHATSAPP_RECIPIENT_PHONE = os.getenv("WHATSAPP_RECIPIENT_PHONE", "")

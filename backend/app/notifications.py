@@ -2,6 +2,7 @@ import logging
 import smtplib
 from email.message import EmailMessage
 from .config import (
+    DEMO_MODE,
     SMTP_HOST,
     SMTP_PORT,
     SMTP_USER,
@@ -18,14 +19,16 @@ logger = logging.getLogger("brandesk.notifications")
 class NotificationService:
     """
     Integration interfaces for Email (SMTP) and WhatsApp Business API.
-    When credentials are not configured in environment variables, calls are
-    safely logged without failing the user request.
+    Always disabled when DEMO_MODE is true so no external messages are sent
+    in public portfolio demonstrations.
     """
 
     @staticmethod
     def notify_new_inquiry(inquiry) -> dict:
+        if DEMO_MODE:
+            return {"email": "disabled_in_demo", "whatsapp": "disabled_in_demo"}
         email_status = NotificationService._send_email(
-            subject=f"New Brandesk {inquiry.inquiry_type.title()} Inquiry: {inquiry.service}",
+            subject=f"New Test Inquiry: {inquiry.service}",
             body=(
                 f"Name: {inquiry.name}\n"
                 f"Email: {inquiry.email}\n"
@@ -35,14 +38,14 @@ class NotificationService:
             ),
         )
         whatsapp_status = NotificationService._send_whatsapp(
-            f"New Brandesk Inquiry from {inquiry.name} ({inquiry.phone}) for {inquiry.service}."
+            f"New Test Inquiry from {inquiry.name} ({inquiry.phone}) for {inquiry.service}."
         )
         return {"email": email_status, "whatsapp": whatsapp_status}
 
     @staticmethod
     def _send_email(subject: str, body: str) -> str:
-        if not (SMTP_HOST and SMTP_USER and SMTP_PASSWORD):
-            logger.info("SMTP not configured; skipping email notification (%s).", subject)
+        if DEMO_MODE or not (SMTP_HOST and SMTP_USER and SMTP_PASSWORD and NOTIFY_EMAIL_TO):
+            logger.info("Email notification skipped (%s).", subject)
             return "not_configured"
         try:
             msg = EmailMessage()
@@ -61,11 +64,7 @@ class NotificationService:
 
     @staticmethod
     def _send_whatsapp(text: str) -> str:
-        if not (WHATSAPP_API_URL and WHATSAPP_API_TOKEN):
-            logger.info(
-                "WhatsApp API not configured; skipping message to %s.",
-                WHATSAPP_RECIPIENT_PHONE,
-            )
+        if DEMO_MODE or not (WHATSAPP_API_URL and WHATSAPP_API_TOKEN and WHATSAPP_RECIPIENT_PHONE):
+            logger.info("WhatsApp notification skipped.")
             return "not_configured"
-        # Integration point for WhatsApp Business Cloud API HTTP POST
         return "ready_with_credentials"

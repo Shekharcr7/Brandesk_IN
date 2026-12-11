@@ -6,11 +6,11 @@ import {
   ArrowUpRight,
   MapPin,
   Phone,
-  MessageCircle,
   Check,
 } from 'lucide-react';
 import SEO from '../components/SEO';
 import VisualMockup from '../components/VisualMockup';
+import DemoWhatsAppButton from '../components/DemoWhatsAppButton';
 import { RevealSection } from '../components/MotionPrimitives';
 import {
   COMPANY,
@@ -30,16 +30,15 @@ export default function HomePage() {
     shouldReduce
       ? {}
       : {
-        initial: { opacity: 0, y: 16 },
-        animate: { opacity: 1, y: 0 },
-        transition: { duration: 0.5, delay, ease: [0.22, 1, 0.36, 1] },
-      };
+          initial: { opacity: 0, y: 16 },
+          animate: { opacity: 1, y: 0 },
+          transition: { duration: 0.5, delay, ease: [0.22, 1, 0.36, 1] },
+        };
 
   return (
     <>
       <SEO
-        title="Home"
-        description="Brandesk — One Stop for Branding. Graphic design, printing & signage, websites, SEO/SMO, mobile apps, software, and business video promos across Visakhapatnam, Hyderabad & Vijayawada."
+        description="An independent website redesign concept exploring modern UI/UX, responsive web design, and digital experiences."
       />
 
       {/* HERO SECTION — Asymmetric Editorial + Interactive Studio Preview */}
@@ -66,7 +65,7 @@ export default function HomePage() {
                 className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-xl"
               >
                 From logos, visiting cards, and outdoor signage to responsive
-                websites, SEO, mobile apps, and business video promos. Brandesk
+                websites, SEO, mobile apps, and business video promos—Brandesk
                 helps businesses communicate clearly and stay on budget.
               </motion.p>
 
@@ -97,12 +96,9 @@ export default function HomePage() {
                 <span>·</span>
                 <span>16 Specialized Services</span>
                 <span>·</span>
-                <a
-                  href={COMPANY.phoneHref}
-                  className="font-medium text-[#0F172A] hover:text-[#006DB6] transition-colors"
-                >
-                  Call / WhatsApp {COMPANY.phoneDisplay}
-                </a>
+                <span className="font-medium text-slate-600">
+                  Reference Contact: {COMPANY.phoneDisplay}
+                </span>
               </motion.div>
             </div>
 
@@ -115,10 +111,11 @@ export default function HomePage() {
                       key={cat.slug}
                       type="button"
                       onClick={() => setActiveDisciplineIndex(idx)}
-                      className={`whitespace-nowrap rounded-full px-3 py-1 text-xs font-medium transition cursor-pointer ${idx === activeDisciplineIndex
-                        ? 'bg-[#0F172A] text-white'
-                        : 'text-slate-600 hover:bg-slate-100'
-                        }`}
+                      className={`whitespace-nowrap rounded-full px-3 py-1 text-xs font-medium transition cursor-pointer ${
+                        idx === activeDisciplineIndex
+                          ? 'bg-[#0F172A] text-white'
+                          : 'text-slate-600 hover:bg-slate-100'
+                      }`}
                     >
                       {cat.shortTitle}
                     </button>
@@ -243,7 +240,7 @@ export default function HomePage() {
 
           <RevealSection delay={0.08} className="lg:col-span-7">
             <div className="border-t border-slate-300">
-              {WHY_CHOOSE_US.map((item, idx) => (
+              {WHY_CHOOSE_US.map((item) => (
                 <div
                   key={item.title}
                   className="py-6 border-b border-slate-200 grid grid-cols-1 sm:grid-cols-12 gap-3"
@@ -406,7 +403,7 @@ export default function HomePage() {
           <div>
             <RevealSection className="mb-10">
               <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#FF5A36]">
-                Offices
+                Reference Office Locations
               </p>
               <h2 className="heading-section font-display font-bold text-[#0F172A] mt-2">
                 Visakhapatnam, Hyderabad &amp; Vijayawada
@@ -447,7 +444,7 @@ export default function HomePage() {
                 Have a project, print requirement, or website brief?
               </h2>
               <p className="text-slate-300 mt-2 text-sm sm:text-base">
-                Share what you need and our team will reply with clear next steps and pricing.
+                Explore the contact demo layout or review the verified reference channels displayed in this portfolio concept.
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-3 shrink-0">
@@ -455,25 +452,17 @@ export default function HomePage() {
                 to="/contact"
                 className="inline-flex items-center gap-2 rounded-full bg-[#FF5A36] px-6 py-3 text-sm font-semibold text-white hover:bg-[#E64825] transition"
               >
-                Request a Quote
+                View Contact Demo
                 <ArrowRight className="w-4 h-4" />
               </Link>
-              <a
-                href={COMPANY.whatsappHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border border-white/25 px-5 py-3 text-sm font-semibold text-white hover:bg-white/10 transition"
-              >
-                <MessageCircle className="w-4 h-4 text-emerald-400" />
-                WhatsApp
-              </a>
-              <a
-                href={COMPANY.phoneHref}
-                className="inline-flex items-center gap-2 rounded-full border border-white/25 px-5 py-3 text-sm font-semibold text-white hover:bg-white/10 transition"
-              >
-                <Phone className="w-4 h-4" />
-                {COMPANY.phoneDisplay}
-              </a>
+              <DemoWhatsAppButton
+                label="WhatsApp (Demo)"
+                className="border border-white/25 px-5 py-3 text-sm font-semibold text-white hover:bg-white/10"
+              />
+              <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-5 py-3 text-sm font-medium text-slate-200">
+                <Phone className="w-4 h-4 text-[#FF5A36]" />
+                {COMPANY.phoneDisplay} (Ref.)
+              </span>
             </div>
           </RevealSection>
         </div>

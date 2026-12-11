@@ -1,16 +1,19 @@
+export const DEMO_DISCLAIMER =
+  'Independent Website Redesign Concept. This website is a personal design and development project created for portfolio and demonstration purposes. It is not the official website of Brandesk and is not affiliated with or endorsed by the company.';
+
+export const DEMO_FORM_NOTICE =
+  'This is a demonstration website. Contact form submissions are currently disabled.';
+
 export const COMPANY = {
   name: 'Brandesk',
   tagline: 'One Stop for Branding',
   edgeTagline: 'A practical edge for growing businesses.',
+  // Verified reference details preserved from brandesk.in for portfolio authenticity (not active demo endpoints)
   phoneDisplay: '+91 99858 86393',
-  phoneHref: 'tel:+919985886393',
-  whatsappNumber: '919985886393',
-  whatsappHref:
-    'https://wa.me/919985886393?text=Hello%20Brandesk%2C%20I%20would%20like%20to%20discuss%20a%20project.',
   email: 'mail@brandesk.in',
-  emailHref: 'mailto:mail@brandesk.in',
+  referenceLabel: 'Reference Company Info (Demo Display)',
   summary:
-    'Brandesk brings branding, print production, digital marketing, and software development together in one team helping businesses launch faster on clear budgets.',
+    'Brandesk brings branding, print production, digital marketing, and software development together in one team—helping businesses launch faster on clear budgets.',
   philosophy:
     'We listen carefully before we design or write code. Our focus is simple: commit honestly, work with eco-conscious print practices, and deliver work that stands up to daily business use.',
   mission: {
@@ -86,7 +89,7 @@ export const PROCESS_STEPS = [
     step: '04',
     title: 'Deliver & Maintain',
     description:
-      'We hand over print-ready files, finished signage, or live digital platforms on schedule and stay available as you grow.',
+      'We hand over print-ready files, finished signage, or live digital platforms on schedule—and stay available as you grow.',
   },
 ];
 

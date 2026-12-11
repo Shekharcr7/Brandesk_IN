@@ -1,9 +1,10 @@
 import { useState } from 'react';
-import { Phone, Mail, MapPin, MessageCircle, ArrowUpRight } from 'lucide-react';
+import { Phone, Mail, MapPin, ArrowUpRight, Info } from 'lucide-react';
 import SEO from '../components/SEO';
 import InquiryForm from '../components/InquiryForm';
+import DemoWhatsAppButton from '../components/DemoWhatsAppButton';
 import { RevealSection } from '../components/MotionPrimitives';
-import { COMPANY, OFFICES } from '../data/company';
+import { COMPANY, OFFICES, DEMO_DISCLAIMER } from '../data/company';
 
 export default function ContactPage() {
   const [selectedOfficeId, setSelectedOfficeId] = useState(OFFICES[0].id);
@@ -12,22 +13,22 @@ export default function ContactPage() {
   return (
     <>
       <SEO
-        title="Contact Us"
-        description="Contact Brandesk in Visakhapatnam, Hyderabad, or Vijayawada. Call or WhatsApp +91 99858 86393, or email mail@brandesk.in."
+        title="Contact Demo"
+        description="Contact page layout demonstration for the Brandesk Website Redesign Concept."
       />
 
       <section className="pt-12 pb-12 sm:pt-20 sm:pb-14 border-b border-slate-200/80">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <RevealSection className="max-w-3xl">
             <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#FF5A36]">
-              Contact Us
+              Contact Page (Demo Showcase)
             </p>
             <h1 className="heading-hero font-display font-bold text-[#0F172A] mt-3">
               Tell Us What You Need Built or Printed.
             </h1>
             <p className="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl">
-              Whether you are starting with a logo, updating shopfront signage,
-              or planning a website or app, send a note below or call us directly.
+              This page demonstrates the inquiry layout and regional office directory.
+              Live form submissions and direct messaging are disabled for this portfolio concept.
             </p>
           </RevealSection>
         </div>
@@ -39,42 +40,47 @@ export default function ContactPage() {
           <div className="lg:col-span-7">
             <InquiryForm
               inquiryType="contact"
-              title="Project & Quote Inquiry"
-              subtitle="Share a few details and we will reply with next steps."
+              title="Project & Quote Inquiry (Demo)"
+              subtitle="Form layout preserved for design demonstration; submissions are disabled."
             />
           </div>
 
-          {/* Direct Channels & Offices */}
+          {/* Reference Company Details & Offices */}
           <div className="lg:col-span-5 space-y-8">
             <div className="rounded-2xl bg-[#0F172A] text-white p-7 space-y-5">
-              <h2 className="font-display text-xl font-bold">
-                Direct Contact
-              </h2>
+              <div>
+                <p className="text-[11px] font-semibold uppercase tracking-widest text-[#F59E0B]">
+                  {COMPANY.referenceLabel}
+                </p>
+                <h2 className="font-display text-xl font-bold mt-1">
+                  Original Brandesk Contact Details
+                </h2>
+                <p className="text-xs text-slate-400 mt-1 leading-relaxed">
+                  Displayed for reference authenticity only. This demo is not affiliated with Brandesk.
+                </p>
+              </div>
+
               <div className="space-y-3 text-sm">
-                <a
-                  href={COMPANY.phoneHref}
-                  className="flex items-center gap-3 text-slate-200 hover:text-[#FF5A36] transition-colors"
-                >
+                <div className="flex items-center gap-3 text-slate-200">
                   <Phone className="w-4 h-4 text-[#FF5A36]" />
                   <span>{COMPANY.phoneDisplay}</span>
-                </a>
-                <a
-                  href={COMPANY.emailHref}
-                  className="flex items-center gap-3 text-slate-200 hover:text-[#FF5A36] transition-colors"
-                >
+                </div>
+                <div className="flex items-center gap-3 text-slate-200">
                   <Mail className="w-4 h-4 text-[#FF5A36]" />
                   <span>{COMPANY.email}</span>
-                </a>
+                </div>
               </div>
-              <a
-                href={COMPANY.whatsappHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-emerald-600 px-6 py-3 text-sm font-semibold text-white hover:bg-emerald-500 transition"
-              >
-                <MessageCircle className="w-4 h-4" />
-                Message on WhatsApp
-              </a>
+
+              <DemoWhatsAppButton
+                fullWidth
+                label="WhatsApp Action (Demo Only)"
+                className="bg-emerald-600/90 px-6 py-3 text-sm font-semibold text-white hover:bg-emerald-600"
+              />
+            </div>
+
+            <div className="rounded-xl bg-white border border-slate-200 p-4 flex items-start gap-3 text-xs text-slate-600 leading-relaxed">
+              <Info className="w-4 h-4 text-[#006DB6] shrink-0 mt-0.5" />
+              <p>{DEMO_DISCLAIMER}</p>
             </div>
 
             <div className="divide-y divide-slate-200 border-y border-slate-200">
@@ -83,7 +89,7 @@ export default function ContactPage() {
                   <div className="flex items-center justify-between">
                     <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#006DB6]">
                       <MapPin className="w-3.5 h-3.5" />
-                      {office.label}
+                      {office.label} (Reference)
                     </span>
                     <a
                       href={office.mapsQuery}
@@ -113,10 +119,10 @@ export default function ContactPage() {
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
             <div>
               <h2 className="font-display text-2xl font-bold text-[#0F172A]">
-                Office Locations Map
+                Reference Office Locations Map
               </h2>
               <p className="text-sm text-slate-600 mt-1">
-                Select a city to view its verified office address on Google Maps.
+                Select a city to view the referenced Brandesk office location on Google Maps.
               </p>
             </div>
             <div className="flex flex-wrap gap-2" role="tablist" aria-label="Select office map">
@@ -156,7 +162,7 @@ export default function ContactPage() {
             </div>
             <iframe
               key={activeOffice.id}
-              title={`Brandesk ${activeOffice.city} Office Map`}
+              title={`Brandesk ${activeOffice.city} Reference Office Map`}
               src={activeOffice.embedUrl}
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"

@@ -1,59 +1,45 @@
 import SEO from '../components/SEO';
-import { COMPANY } from '../data/company';
+import { DEMO_DISCLAIMER } from '../data/company';
 
 export default function PrivacyPolicyPage() {
   return (
     <>
       <SEO
-        title="Privacy Policy"
-        description="Privacy Policy for Brandesk — how we collect, use, and protect your inquiry and personal information."
+        title="Privacy Policy (Demo)"
+        description="Privacy notice for this independent Brandesk Website Redesign Concept portfolio demonstration."
       />
       <section className="py-16 sm:py-20">
         <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
           <p className="text-xs font-bold uppercase tracking-widest text-[#FF5A36]">
-            Legal
+            Demo Notice
           </p>
           <h1 className="font-display text-4xl font-extrabold text-[#0F172A] mt-2">
             Privacy Policy
           </h1>
           <div className="mt-8 space-y-6 text-slate-700 leading-relaxed text-sm sm:text-base bg-white rounded-3xl border border-slate-200 p-7 sm:p-10">
-            <p>
-              Brandesk (&ldquo;we&rdquo;, &ldquo;our&rdquo;, &ldquo;us&rdquo;) respects your privacy and is committed to protecting the personal information you share through our website.
-            </p>
+            <p className="font-medium text-[#0F172A]">{DEMO_DISCLAIMER}</p>
             <div>
               <h2 className="font-display text-lg font-bold text-[#0F172A] mb-2">
-                1. Information We Collect
+                1. No Personal Data Collection in Demo Mode
               </h2>
               <p>
-                When you submit a contact inquiry, service quote request, feedback form, or career application, we collect details such as your name, email address, phone number, selected service, project message, and uploaded resume files.
+                Contact, service inquiry, feedback, and career application forms on this demonstration site are disabled. No personal information, messages, or resume files are collected, stored, or forwarded to Brandesk.
               </p>
             </div>
             <div>
               <h2 className="font-display text-lg font-bold text-[#0F172A] mb-2">
-                2. How We Use Information
+                2. Reference Company Information
               </h2>
               <p>
-                We use submitted information strictly to respond to your project inquiries, evaluate career applications, improve our services, and communicate with you regarding requested proposals. We do not sell your personal data to third parties.
+                Publicly listed contact details and office addresses shown on this site belong to Brandesk and are included solely for design authenticity in this portfolio demonstration.
               </p>
             </div>
             <div>
               <h2 className="font-display text-lg font-bold text-[#0F172A] mb-2">
-                3. Cookies &amp; Analytics
+                3. Third-Party Map Embeds
               </h2>
               <p>
-                Standard browser cookies or essential session data may be used to ensure reliable site navigation and performance.
-              </p>
-            </div>
-            <div>
-              <h2 className="font-display text-lg font-bold text-[#0F172A] mb-2">
-                4. Contact Us
-              </h2>
-              <p>
-                For privacy questions or data removal requests, email us at{' '}
-                <a href={COMPANY.emailHref} className="text-[#FF5A36] underline">
-                  {COMPANY.email}
-                </a>{' '}
-                or call {COMPANY.phoneDisplay}.
+                Embedded Google Maps previews on the Contact page load directly from Google and are subject to Google&apos;s standard privacy terms.
               </p>
             </div>
           </div>

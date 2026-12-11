@@ -3,12 +3,12 @@ import {
   Phone,
   Mail,
   MapPin,
-  MessageCircle,
   ArrowUpRight,
   ArrowUp,
 } from 'lucide-react';
 import BrandLogo from './BrandLogo';
-import { COMPANY, OFFICES } from '../data/company';
+import DemoWhatsAppButton from './DemoWhatsAppButton';
+import { COMPANY, OFFICES, DEMO_DISCLAIMER } from '../data/company';
 import { SERVICE_CATEGORIES } from '../data/services';
 
 export default function Footer() {
@@ -21,10 +21,10 @@ export default function Footer() {
   return (
     <footer className="bg-[#0B1120] text-slate-300 border-t border-slate-800/80">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-16 sm:pt-20 pb-10">
-        {/* Top Editorial Band: Brand Identity + Big Direct Contact */}
+        {/* Top Editorial Band: Brand Identity + Reference Contact Display */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 pb-14 border-b border-white/10 items-start">
           <div className="lg:col-span-5 space-y-5">
-            <Link to="/" aria-label="Brandesk Home" className="inline-block">
+            <Link to="/" aria-label="Brandesk Redesign Concept Home" className="inline-block">
               <BrandLogo dark />
             </Link>
             <p className="text-sm sm:text-base leading-relaxed text-slate-400 max-w-sm">
@@ -35,52 +35,41 @@ export default function Footer() {
                 to="/contact"
                 className="inline-flex items-center gap-2 rounded-full bg-[#FF5A36] px-5 py-2.5 text-xs sm:text-sm font-semibold text-white hover:bg-[#E64825] transition-colors"
               >
-                Get a Free Quote
+                Explore Contact Demo
                 <ArrowUpRight className="w-4 h-4" />
               </Link>
-              <a
-                href={COMPANY.whatsappHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-5 py-2.5 text-xs sm:text-sm font-semibold text-white hover:bg-white/10 transition-colors"
-              >
-                <MessageCircle className="w-4 h-4 text-emerald-400" />
-                WhatsApp
-              </a>
+              <DemoWhatsAppButton
+                label="WhatsApp (Demo)"
+                className="border border-white/15 bg-white/5 px-5 py-2.5 text-xs sm:text-sm font-semibold text-white hover:bg-white/10"
+              />
             </div>
           </div>
 
           <div className="lg:col-span-7 lg:pl-8 flex flex-col justify-between space-y-6">
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#F59E0B]">
-                Direct Inquiries
+                {COMPANY.referenceLabel}
               </p>
               <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-6">
-                <a
-                  href={COMPANY.emailHref}
-                  className="group block rounded-2xl border border-white/10 bg-white/[0.03] p-5 hover:border-white/25 hover:bg-white/[0.06] transition"
-                >
+                <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
                   <span className="flex items-center gap-2 text-xs text-slate-400">
                     <Mail className="w-3.5 h-3.5 text-[#FF5A36]" />
-                    Email Us
+                    Original Company Email (Reference)
                   </span>
-                  <span className="mt-2 block font-display text-lg sm:text-xl font-semibold text-white group-hover:text-[#F59E0B] transition-colors break-all">
+                  <span className="mt-2 block font-display text-lg sm:text-xl font-semibold text-white break-all">
                     {COMPANY.email}
                   </span>
-                </a>
+                </div>
 
-                <a
-                  href={COMPANY.phoneHref}
-                  className="group block rounded-2xl border border-white/10 bg-white/[0.03] p-5 hover:border-white/25 hover:bg-white/[0.06] transition"
-                >
+                <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
                   <span className="flex items-center gap-2 text-xs text-slate-400">
                     <Phone className="w-3.5 h-3.5 text-[#006DB6]" />
-                    Call / WhatsApp
+                    Original Company Phone (Reference)
                   </span>
-                  <span className="mt-2 block font-display text-lg sm:text-xl font-semibold text-white group-hover:text-[#F59E0B] transition-colors">
+                  <span className="mt-2 block font-display text-lg sm:text-xl font-semibold text-white">
                     {COMPANY.phoneDisplay}
                   </span>
-                </a>
+                </div>
               </div>
             </div>
           </div>
@@ -168,7 +157,7 @@ export default function Footer() {
           {/* Offices Grid */}
           <div className="lg:col-span-7 lg:pl-8">
             <h3 className="font-display text-xs font-semibold uppercase tracking-[0.16em] text-slate-400 mb-5">
-              Our Offices
+              Reference Office Locations
             </h3>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
               {OFFICES.map((office) => (
@@ -205,14 +194,22 @@ export default function Footer() {
           </div>
         </div>
 
+        {/* Independent Project Disclaimer */}
+        <div className="py-6 border-b border-white/10">
+          <p className="text-xs sm:text-sm leading-relaxed text-slate-300 max-w-4xl">
+            <span className="font-semibold text-white">Portfolio Disclaimer: </span>
+            {DEMO_DISCLAIMER}
+          </p>
+        </div>
+
         {/* Bottom Legal & Back-to-Top Bar */}
         <div className="pt-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-5 text-xs text-slate-400">
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
             <p className="text-slate-300">
-              © {year} {COMPANY.name} sample create by <a className='text-blue-400' href="https://portfolio-phzg.vercel.app">Chandra Shekhar</a>. All rights reserved.
+              © {year} Portfolio Redesign Concept (Brandesk Reference).
             </p>
             <span className="hidden sm:inline text-slate-700">|</span>
-            <span>{COMPANY.tagline}</span>
+            <span>Demo &amp; Portfolio Showcase</span>
           </div>
 
           <div className="flex flex-wrap items-center gap-5">
@@ -224,9 +221,6 @@ export default function Footer() {
             </Link>
             <Link to="/sitemap" className="hover:text-white transition-colors">
               Sitemap
-            </Link>
-            <Link to="/admin" className="hover:text-white transition-colors">
-              Admin
             </Link>
             <button
               type="button"

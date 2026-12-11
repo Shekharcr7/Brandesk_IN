@@ -8,14 +8,15 @@ import {
   PROCESS_STEPS,
   WHY_CHOOSE_US,
   TEAM_PLACEHOLDERS,
+  DEMO_DISCLAIMER,
 } from '../data/company';
 
 export default function AboutPage() {
   return (
     <>
       <SEO
-        title="About Us"
-        description="Learn about Brandesk — One Stop for Branding. Our working philosophy, mission, vision, process, and offices in Visakhapatnam, Hyderabad, and Vijayawada."
+        title="About Concept"
+        description="About section of the independent Brandesk Website Redesign Concept portfolio project."
       />
 
       {/* Editorial Intro */}
@@ -23,7 +24,7 @@ export default function AboutPage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           <RevealSection className="lg:col-span-7">
             <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#FF5A36]">
-              About Brandesk
+              About Brandesk (Reference Overview)
             </p>
             <h1 className="heading-hero font-display font-bold text-[#0F172A] mt-3">
               One Stop for Branding, Print &amp; Digital Engineering.
@@ -36,11 +37,14 @@ export default function AboutPage() {
             <p className="text-base text-slate-600 leading-relaxed">
               {COMPANY.philosophy}
             </p>
+            <p className="text-xs text-slate-500 border-l-2 border-slate-300 pl-3 leading-relaxed">
+              {DEMO_DISCLAIMER}
+            </p>
           </RevealSection>
         </div>
       </section>
 
-      {/* Mission & Vision — Editorial Columns without repetitive boxes */}
+      {/* Mission & Vision */}
       <section className="py-16 sm:py-20 bg-white border-b border-slate-200/80">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-2 gap-12">
           <RevealSection className="border-t-2 border-[#0F172A] pt-6">
@@ -170,7 +174,7 @@ export default function AboutPage() {
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#FF5A36]">
-                Offices
+                Reference Offices
               </p>
               <h2 className="heading-section font-display font-bold text-[#0F172A] mt-2">
                 Where to Find Us
@@ -180,7 +184,7 @@ export default function AboutPage() {
               to="/contact"
               className="inline-flex items-center gap-2 text-sm font-semibold text-[#0F172A] hover:text-[#006DB6]"
             >
-              Contact Our Team <ArrowRight className="w-4 h-4" />
+              View Contact Demo <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
 

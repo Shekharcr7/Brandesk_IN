@@ -6,6 +6,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy.orm import Session
 
 from .config import (
+    DEMO_MODE,
     ADMIN_API_KEY,
     CORS_ORIGINS,
     UPLOAD_DIR,
@@ -50,13 +51,22 @@ def verify_admin(x_admin_key: Optional[str] = Header(default=None)):
         )
 
 
+def ensure_submissions_enabled():
+    if DEMO_MODE:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="This is a demonstration website. Form submissions are currently disabled.",
+        )
+
+
 @app.get("/api/health")
 def health_check():
-    return {"status": "ok", "service": "brandesk-api"}
+    return {"status": "ok", "service": "brandesk-demo-api", "demo_mode": DEMO_MODE}
 
 
 @app.post("/api/inquiries", response_model=InquiryOut, status_code=status.HTTP_201_CREATED)
 def create_inquiry(payload: InquiryCreate, db: Session = Depends(get_db)):
+    ensure_submissions_enabled()
     inquiry = Inquiry(
         inquiry_type=payload.inquiry_type,
         name=payload.name.strip(),
@@ -74,6 +84,7 @@ def create_inquiry(payload: InquiryCreate, db: Session = Depends(get_db)):
 
 @app.post("/api/feedback", response_model=FeedbackOut, status_code=status.HTTP_201_CREATED)
 def create_feedback(payload: FeedbackCreate, db: Session = Depends(get_db)):
+    ensure_submissions_enabled()
     fb = Feedback(
         name=payload.name.strip(),
         email=str(payload.email).lower(),
@@ -102,6 +113,7 @@ async def apply_career(
     resume: UploadFile = File(...),
     db: Session = Depends(get_db),
 ):
+    ensure_submissions_enabled()
     if "@" not in email or "." not in email.split("@")[-1]:
         raise HTTPException(status_code=422, detail="Invalid email address.")
     if sum(c.isdigit() for c in phone) < 10:

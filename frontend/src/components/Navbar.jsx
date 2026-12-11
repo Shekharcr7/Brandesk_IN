@@ -60,7 +60,7 @@ export default function Navbar() {
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex h-20 items-center justify-between gap-4">
-          <Link to="/" aria-label="Brandesk Home" className="shrink-0">
+          <Link to="/" aria-label="Brandesk Redesign Concept Home" className="shrink-0">
             <BrandLogo />
           </Link>
 
@@ -170,15 +170,15 @@ export default function Navbar() {
             </NavLink>
           </nav>
 
-          {/* Desktop CTA */}
+          {/* Desktop CTA & Reference Indicator */}
           <div className="hidden lg:flex items-center gap-3">
-            <a
-              href={COMPANY.phoneHref}
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-700 hover:text-[#006DB6] px-2.5 py-2 transition-colors"
+            <span
+              title="Reference Brandesk phone (portfolio demo display)"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 px-2.5 py-2"
             >
               <Phone className="w-4 h-4 text-[#006DB6]" />
               <span>{COMPANY.phoneDisplay}</span>
-            </a>
+            </span>
             <Link
               to="/contact"
               className="inline-flex items-center gap-2 rounded-full bg-[#0F172A] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#FF5A36] transition-colors"
@@ -269,18 +269,15 @@ export default function Navbar() {
               </NavLink>
 
               <div className="pt-4 mt-2 border-t border-slate-100 flex flex-col gap-3">
-                <a
-                  href={COMPANY.phoneHref}
-                  className="flex items-center justify-center gap-2 rounded-full border border-slate-300 px-5 py-3 text-sm font-semibold text-[#0F172A]"
-                >
+                <div className="flex items-center justify-center gap-2 rounded-full border border-slate-200 bg-[#FAF9F6] px-5 py-2.5 text-sm font-medium text-slate-600">
                   <Phone className="w-4 h-4 text-[#006DB6]" />
-                  {COMPANY.phoneDisplay}
-                </a>
+                  <span>{COMPANY.phoneDisplay} (Ref.)</span>
+                </div>
                 <Link
                   to="/contact"
                   className="flex items-center justify-center gap-2 rounded-full bg-[#FF5A36] px-5 py-3 text-sm font-semibold text-white"
                 >
-                  Get a Free Quote
+                  Contact Demo Page
                   <ArrowRight className="w-4 h-4" />
                 </Link>
               </div>

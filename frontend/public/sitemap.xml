@@ -1,18 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://www.brandesk.in/</loc><priority>1.0</priority></url>
-  <url><loc>https://www.brandesk.in/about</loc><priority>0.8</priority></url>
-  <url><loc>https://www.brandesk.in/services</loc><priority>0.9</priority></url>
-  <url><loc>https://www.brandesk.in/services/branding-graphic-design</loc><priority>0.8</priority></url>
-  <url><loc>https://www.brandesk.in/services/printing-signage</loc><priority>0.8</priority></url>
-  <url><loc>https://www.brandesk.in/services/digital-solutions</loc><priority>0.8</priority></url>
-  <url><loc>https://www.brandesk.in/services/technology-solutions</loc><priority>0.8</priority></url>
-  <url><loc>https://www.brandesk.in/services/media-production</loc><priority>0.8</priority></url>
-  <url><loc>https://www.brandesk.in/portfolio</loc><priority>0.8</priority></url>
-  <url><loc>https://www.brandesk.in/contact</loc><priority>0.9</priority></url>
-  <url><loc>https://www.brandesk.in/careers</loc><priority>0.7</priority></url>
-  <url><loc>https://www.brandesk.in/feedback</loc><priority>0.6</priority></url>
-  <url><loc>https://www.brandesk.in/privacy-policy</loc><priority>0.4</priority></url>
-  <url><loc>https://www.brandesk.in/terms-and-conditions</loc><priority>0.4</priority></url>
-  <url><loc>https://www.brandesk.in/sitemap</loc><priority>0.4</priority></url>
+  <url><loc>https://frontend-snowy-three-22.vercel.app/</loc><priority>1.0</priority></url>
+  <url><loc>https://frontend-snowy-three-22.vercel.app/about</loc><priority>0.8</priority></url>
+  <url><loc>https://frontend-snowy-three-22.vercel.app/services</loc><priority>0.9</priority></url>
+  <url><loc>https://frontend-snowy-three-22.vercel.app/services/branding-graphic-design</loc><priority>0.8</priority></url>
+  <url><loc>https://frontend-snowy-three-22.vercel.app/services/printing-signage</loc><priority>0.8</priority></url>
+  <url><loc>https://frontend-snowy-three-22.vercel.app/services/digital-solutions</loc><priority>0.8</priority></url>
+  <url><loc>https://frontend-snowy-three-22.vercel.app/services/technology-solutions</loc><priority>0.8</priority></url>
+  <url><loc>https://frontend-snowy-three-22.vercel.app/services/media-production</loc><priority>0.8</priority></url>
+  <url><loc>https://frontend-snowy-three-22.vercel.app/portfolio</loc><priority>0.8</priority></url>
+  <url><loc>https://frontend-snowy-three-22.vercel.app/contact</loc><priority>0.9</priority></url>
+  <url><loc>https://frontend-snowy-three-22.vercel.app/careers</loc><priority>0.7</priority></url>
+  <url><loc>https://frontend-snowy-three-22.vercel.app/feedback</loc><priority>0.6</priority></url>
+  <url><loc>https://frontend-snowy-three-22.vercel.app/privacy-policy</loc><priority>0.4</priority></url>
+  <url><loc>https://frontend-snowy-three-22.vercel.app/terms-and-conditions</loc><priority>0.4</priority></url>
+  <url><loc>https://frontend-snowy-three-22.vercel.app/sitemap</loc><priority>0.4</priority></url>
 </urlset>
