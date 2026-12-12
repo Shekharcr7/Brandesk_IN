@@ -4,89 +4,94 @@ export const PORTFOLIO_ITEMS = [
     title: 'Identity & Stationery System',
     category: 'Branding & Graphic Design',
     categorySlug: 'branding-graphic-design',
-    year: 'Sample Showcase',
+    year: 'Demo Concept',
+    image: '/images/branding-studio.jpg',
+    imageAlt: 'Minimalist visiting cards, embossed brochure, and brass pen on cream limestone',
     summary:
-      'Placeholder case study illustrating how Brandesk structures logo marks, visiting cards, and multi-fold brochures.',
+      'Demonstration layout for logo marks, visiting cards, and corporate brochures.',
     deliverables: ['Logo Design', 'Visiting Card Design', 'Brochure Design'],
     challenge:
-      'Placeholder brief: Replace with verified client requirements for brand recognition across print and digital stationery.',
+      'Demo placeholder: Replace with verified client branding brief.',
     solution:
-      'Placeholder approach: Replace with verified logo grid, color standards, and press-ready stationery layout notes.',
+      'Demo placeholder: Replace with verified identity system and print specs.',
     outcome:
-      'Placeholder summary: Replace with verified client deliverables once approved for publication.',
-    palette: ['#0F172A', '#006DB6', '#FAF9F6'],
+      'Demo placeholder: Replace with verified project outcome.',
     isPlaceholder: true,
   },
   {
     slug: 'sample-retail-signage-rollout',
-    title: 'Storefront Board & Outdoor Flex',
+    title: 'Storefront Board & Outdoor Display',
     category: 'Printing & Signage',
     categorySlug: 'printing-signage',
-    year: 'Sample Showcase',
+    year: 'Demo Concept',
+    image: '/images/print-signage.jpg',
+    imageAlt: 'Minimalist architectural retail storefront signboard and outdoor vertical display banner',
     summary:
-      'Placeholder case study showing storefront fascia boards, large-format flex banners, and outdoor advertising layouts.',
-    deliverables: ['Boards', 'Flex Printing', 'Banner Design', 'Outdoor Advertising Materials'],
+      'Demonstration layout for fascia boards, outdoor banners, and flex printing.',
+    deliverables: ['Boards', 'Flex Printing', 'Banner Design'],
     challenge:
-      'Placeholder brief: Replace with verified storefront visibility and weather-durability specifications.',
+      'Demo placeholder: Replace with verified storefront visibility brief.',
     solution:
-      'Placeholder approach: Replace with verified signage dimensions, contrast testing, and print coordination details.',
+      'Demo placeholder: Replace with verified signage dimensions and print notes.',
     outcome:
-      'Placeholder summary: Replace with verified installation notes.',
-    palette: ['#006DB6', '#F59E0B', '#E2E8F0'],
+      'Demo placeholder: Replace with verified installation summary.',
     isPlaceholder: true,
   },
   {
     slug: 'sample-digital-growth-platform',
-    title: 'Responsive Service Website & Local SEO',
+    title: 'Responsive Web & Local SEO',
     category: 'Digital Solutions',
     categorySlug: 'digital-solutions',
-    year: 'Sample Showcase',
+    year: 'Demo Concept',
+    image: '/images/digital-web.jpg',
+    imageAlt: 'Laptop and smartphone displaying a clean agency website on an oak desk',
     summary:
-      'Placeholder case study demonstrating responsive website architecture paired with technical SEO and social profile setup.',
-    deliverables: ['Website Design & Development', 'SEO', 'SMO', 'Digital Marketing'],
+      'Demonstration layout pairing a responsive website with search and social setup.',
+    deliverables: ['Website Design & Development', 'SEO', 'SMO'],
     challenge:
-      'Placeholder brief: Replace with verified client goals around mobile usability and local search discovery.',
+      'Demo placeholder: Replace with verified web and search visibility brief.',
     solution:
-      'Placeholder approach: Replace with verified IA structure, metadata setup, and campaign landing flow.',
+      'Demo placeholder: Replace with verified UX structure and metadata notes.',
     outcome:
-      'Placeholder summary: Replace with verified launch notes.',
-    palette: ['#0F766E', '#0F172A', '#ECFDF5'],
+      'Demo placeholder: Replace with verified launch notes.',
     isPlaceholder: true,
   },
   {
     slug: 'sample-business-workflow-app',
-    title: 'Customer Portal & Mobile App',
+    title: 'Operations Portal & Mobile App',
     category: 'Technology Solutions',
     categorySlug: 'technology-solutions',
-    year: 'Sample Showcase',
+    year: 'Demo Concept',
+    image: '/images/tech-software.jpg',
+    imageAlt: 'Tablet and smartphone displaying a software dashboard and mobile interface',
     summary:
-      'Placeholder case study representing custom web software and mobile application workflows built for day-to-day operations.',
+      'Demonstration layout for custom business software and mobile app workflows.',
     deliverables: ['Mobile Application Development', 'Software Development'],
     challenge:
-      'Placeholder brief: Replace with verified workflow bottleneck and user role requirements.',
+      'Demo placeholder: Replace with verified workflow and software requirements.',
     solution:
-      'Placeholder approach: Replace with verified screen flows, API structure, and database design.',
+      'Demo placeholder: Replace with verified screen flows and API notes.',
     outcome:
-      'Placeholder summary: Replace with verified deployment details.',
-    palette: ['#4F46E5', '#0F172A', '#EEF2FF'],
+      'Demo placeholder: Replace with verified deployment notes.',
     isPlaceholder: true,
   },
   {
     slug: 'sample-brand-video-promo',
-    title: 'Promotional Business Video Cut',
+    title: 'Business Promotional Video',
     category: 'Media Production',
     categorySlug: 'media-production',
-    year: 'Sample Showcase',
+    year: 'Demo Concept',
+    image: '/images/media-video.jpg',
+    imageAlt: 'Studio cinema camera and color monitor displaying a commercial video frame',
     summary:
-      'Placeholder case study showing a structured 60-second promotional video layout for websites and social channels.',
+      'Demonstration layout for short promotional video production and editing.',
     deliverables: ['Business Video Promotions'],
     challenge:
-      'Placeholder brief: Replace with verified campaign message and target distribution channels.',
+      'Demo placeholder: Replace with verified campaign brief.',
     solution:
-      'Placeholder approach: Replace with verified storyboard pacing, captions, and aspect-ratio deliverables.',
+      'Demo placeholder: Replace with verified storyboard and editing specs.',
     outcome:
-      'Placeholder summary: Replace with verified campaign notes.',
-    palette: ['#D97706', '#0F172A', '#FFFBEB'],
+      'Demo placeholder: Replace with verified campaign notes.',
     isPlaceholder: true,
   },
 ];

@@ -20,18 +20,18 @@ export default function FeedbackPage() {
       <section className="pt-14 pb-20 sm:pt-20">
         <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
           <RevealSection className="mb-10">
-            <p className="text-xs font-bold uppercase tracking-widest text-[#FF5A36]">
-              Feedback Layout (Demo Showcase)
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#FF5A36]">
+              Feedback Demo
             </p>
-            <h1 className="font-display text-4xl sm:text-5xl font-extrabold text-[#0F172A] mt-3">
-              We Value Your Feedback
+            <h1 className="heading-hero font-display font-bold text-[#0F172A] mt-3">
+              Client Feedback
             </h1>
             <p className="mt-3 text-base text-slate-600">
-              UI demonstration of the client feedback flow for this redesign concept.
+              Layout demonstration for collecting service feedback. Submissions are disabled.
             </p>
           </RevealSection>
 
-          <div className="rounded-3xl bg-white border border-slate-200 p-7 sm:p-9 shadow-sm">
+          <div className="rounded-2xl bg-white border border-slate-200 p-7 sm:p-9">
             <div
               role="note"
               className="mb-6 flex items-start gap-3 rounded-xl bg-slate-50 border border-slate-200 p-4 text-slate-700"
@@ -52,7 +52,7 @@ export default function FeedbackPage() {
                     id="fb-name"
                     type="text"
                     disabled
-                    placeholder="Disabled in portfolio demo"
+                    placeholder="Disabled in demo"
                     className="w-full rounded-xl border border-slate-200 bg-slate-100/70 px-4 py-2.5 text-sm text-slate-500 cursor-not-allowed"
                   />
                 </div>
@@ -64,7 +64,7 @@ export default function FeedbackPage() {
                     id="fb-email"
                     type="email"
                     disabled
-                    placeholder="Disabled in portfolio demo"
+                    placeholder="Disabled in demo"
                     className="w-full rounded-xl border border-slate-200 bg-slate-100/70 px-4 py-2.5 text-sm text-slate-500 cursor-not-allowed"
                   />
                 </div>
@@ -72,7 +72,7 @@ export default function FeedbackPage() {
 
               <div>
                 <span className="block text-sm font-medium text-slate-700 mb-2">
-                  Experience Rating Preview
+                  Rating Preview
                 </span>
                 <div className="flex items-center gap-2">
                   {[1, 2, 3, 4, 5].map((num) => (
@@ -96,21 +96,8 @@ export default function FeedbackPage() {
               </div>
 
               <div>
-                <label htmlFor="fb-service" className="block text-sm font-medium text-slate-700 mb-1.5">
-                  Service Used
-                </label>
-                <input
-                  id="fb-service"
-                  type="text"
-                  disabled
-                  placeholder="Disabled in portfolio demo"
-                  className="w-full rounded-xl border border-slate-200 bg-slate-100/70 px-4 py-2.5 text-sm text-slate-500 cursor-not-allowed"
-                />
-              </div>
-
-              <div>
                 <label htmlFor="fb-comments" className="block text-sm font-medium text-slate-700 mb-1.5">
-                  Your Comments
+                  Comments
                 </label>
                 <textarea
                   id="fb-comments"

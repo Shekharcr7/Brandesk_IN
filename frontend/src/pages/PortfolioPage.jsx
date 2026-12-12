@@ -20,21 +20,20 @@ export default function PortfolioPage() {
     <>
       <SEO
         title="Portfolio"
-        description="Explore Brandesk's portfolio showcase across Branding & Graphic Design, Printing & Signage, Digital Solutions, Technology Solutions, and Media Production."
+        description="Visual portfolio showcase for the Brandesk Website Redesign Concept across branding, print, digital, technology, and media."
       />
 
-      <section className="pt-12 pb-12 sm:pt-20 sm:pb-14 border-b border-slate-200/80">
+      <section className="pt-12 pb-10 sm:pt-20 sm:pb-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <RevealSection className="max-w-3xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#FF5A36]">
-              Our Work
+          <RevealSection className="max-w-2xl">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#FF5A36]">
+              Portfolio
             </p>
             <h1 className="heading-hero font-display font-bold text-[#0F172A] mt-3">
-              Portfolio &amp; Discipline Specimens
+              Selected Studio Concepts
             </h1>
-            <p className="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl">
-              Structured sample showcases organized by service discipline—ready
-              to be replaced with verified Brandesk client work and photography.
+            <p className="mt-3 text-base text-slate-600 leading-relaxed">
+              Demonstration visuals representing each discipline, ready to be replaced with verified client projects.
             </p>
           </RevealSection>
 
@@ -63,9 +62,9 @@ export default function PortfolioPage() {
         </div>
       </section>
 
-      <section className="py-14 sm:py-20">
+      <section className="pb-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-x-8 gap-y-12">
             {filtered.map((item, idx) => {
               const isLead = activeCategory === 'All' && idx === 0;
               return (
@@ -73,54 +72,34 @@ export default function PortfolioPage() {
                   key={item.slug}
                   to={`/portfolio/${item.slug}`}
                   className={`${
-                    isLead ? 'md:col-span-12 lg:grid lg:grid-cols-12' : 'md:col-span-6'
-                  } group rounded-2xl bg-white border border-slate-200 overflow-hidden hover:border-slate-300 hover:shadow-md transition-all duration-300`}
+                    isLead ? 'md:col-span-12' : 'md:col-span-6'
+                  } group block space-y-4`}
                 >
-                  <div
-                    className={`${
-                      isLead ? 'lg:col-span-7' : ''
-                    } overflow-hidden border-b lg:border-b-0 ${
-                      isLead ? 'lg:border-r border-slate-100' : 'border-slate-100'
-                    }`}
-                  >
-                    <div className="h-full group-hover:scale-[1.02] transition-transform duration-300">
-                      <VisualMockup categorySlug={item.categorySlug} compact={!isLead} />
-                    </div>
+                  <div className="overflow-hidden rounded-xl">
+                    <VisualMockup
+                      categorySlug={item.categorySlug}
+                      className={isLead ? 'aspect-[16/9]' : 'aspect-[4/3]'}
+                      zoomOnHover
+                    />
                   </div>
 
-                  <div
-                    className={`${
-                      isLead ? 'lg:col-span-5' : ''
-                    } p-6 sm:p-7 flex flex-col justify-between`}
-                  >
+                  <div className="flex items-start justify-between gap-4">
                     <div>
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="text-xs font-semibold uppercase tracking-wider text-[#006DB6]">
+                      <div className="flex items-center gap-2 text-xs">
+                        <span className="font-semibold uppercase tracking-wider text-[#006DB6]">
                           {item.category}
                         </span>
-                        <span className="text-xs text-slate-400">{item.year}</span>
+                        <span className="text-slate-400">·</span>
+                        <span className="text-slate-500">{item.year}</span>
                       </div>
-                      <h2 className="font-display text-xl sm:text-2xl font-bold text-[#0F172A] mt-2 group-hover:text-[#FF5A36] transition-colors">
+                      <h2 className="font-display text-xl sm:text-2xl font-bold text-[#0F172A] mt-1 group-hover:text-[#FF5A36] transition-colors">
                         {item.title}
                       </h2>
-                      <p className="text-sm text-slate-600 mt-2.5 leading-relaxed">
+                      <p className="text-sm text-slate-600 mt-1 max-w-xl">
                         {item.summary}
                       </p>
                     </div>
-
-                    <div className="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
-                      <div className="flex flex-wrap gap-1.5">
-                        {item.deliverables.map((d) => (
-                          <span
-                            key={d}
-                            className="rounded-full bg-[#FAF9F6] border border-slate-200 px-2.5 py-0.5 text-[11px] font-medium text-slate-600"
-                          >
-                            {d}
-                          </span>
-                        ))}
-                      </div>
-                      <ArrowUpRight className="w-4 h-4 text-slate-400 group-hover:text-[#FF5A36] shrink-0" />
-                    </div>
+                    <ArrowUpRight className="w-5 h-5 text-slate-400 group-hover:text-[#FF5A36] shrink-0 mt-1 transition-colors" />
                   </div>
                 </Link>
               );

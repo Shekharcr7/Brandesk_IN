@@ -20,14 +20,14 @@ export default function Footer() {
 
   return (
     <footer className="bg-[#0B1120] text-slate-300 border-t border-slate-800/80">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-16 sm:pt-20 pb-10">
-        {/* Top Editorial Band: Brand Identity + Reference Contact Display */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 pb-14 border-b border-white/10 items-start">
-          <div className="lg:col-span-5 space-y-5">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-14 sm:pt-16 pb-10">
+        {/* Top Row: Brand & Reference Details */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 pb-12 border-b border-white/10 items-start">
+          <div className="lg:col-span-5 space-y-4">
             <Link to="/" aria-label="Brandesk Redesign Concept Home" className="inline-block">
               <BrandLogo dark />
             </Link>
-            <p className="text-sm sm:text-base leading-relaxed text-slate-400 max-w-sm">
+            <p className="text-sm leading-relaxed text-slate-400 max-w-sm">
               {COMPANY.summary}
             </p>
             <div className="flex flex-wrap items-center gap-3 pt-1">
@@ -35,7 +35,7 @@ export default function Footer() {
                 to="/contact"
                 className="inline-flex items-center gap-2 rounded-full bg-[#FF5A36] px-5 py-2.5 text-xs sm:text-sm font-semibold text-white hover:bg-[#E64825] transition-colors"
               >
-                Explore Contact Demo
+                Contact Demo
                 <ArrowUpRight className="w-4 h-4" />
               </Link>
               <DemoWhatsAppButton
@@ -45,50 +45,38 @@ export default function Footer() {
             </div>
           </div>
 
-          <div className="lg:col-span-7 lg:pl-8 flex flex-col justify-between space-y-6">
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#F59E0B]">
-                {COMPANY.referenceLabel}
+          <div className="lg:col-span-7 lg:pl-8 grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <div className="space-y-1.5">
+              <p className="text-[11px] font-semibold uppercase tracking-widest text-slate-400">
+                Reference Email (Demo Display)
               </p>
-              <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-6">
-                <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
-                  <span className="flex items-center gap-2 text-xs text-slate-400">
-                    <Mail className="w-3.5 h-3.5 text-[#FF5A36]" />
-                    Original Company Email (Reference)
-                  </span>
-                  <span className="mt-2 block font-display text-lg sm:text-xl font-semibold text-white break-all">
-                    {COMPANY.email}
-                  </span>
-                </div>
-
-                <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
-                  <span className="flex items-center gap-2 text-xs text-slate-400">
-                    <Phone className="w-3.5 h-3.5 text-[#006DB6]" />
-                    Original Company Phone (Reference)
-                  </span>
-                  <span className="mt-2 block font-display text-lg sm:text-xl font-semibold text-white">
-                    {COMPANY.phoneDisplay}
-                  </span>
-                </div>
-              </div>
+              <p className="flex items-center gap-2 font-display text-base sm:text-lg font-semibold text-white break-all">
+                <Mail className="w-4 h-4 text-[#FF5A36] shrink-0" />
+                {COMPANY.email}
+              </p>
+            </div>
+            <div className="space-y-1.5">
+              <p className="text-[11px] font-semibold uppercase tracking-widest text-slate-400">
+                Reference Phone (Demo Display)
+              </p>
+              <p className="flex items-center gap-2 font-display text-base sm:text-lg font-semibold text-white">
+                <Phone className="w-4 h-4 text-[#006DB6] shrink-0" />
+                {COMPANY.phoneDisplay}
+              </p>
             </div>
           </div>
         </div>
 
-        {/* Middle Directory: Navigation Links + Architectural 3-Office Strip */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 py-14 border-b border-white/10">
-          {/* Navigation Links */}
+        {/* Middle Directory: Links & Offices */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 py-12 border-b border-white/10">
           <div className="lg:col-span-5 grid grid-cols-2 gap-8">
             <div>
-              <h3 className="font-display text-xs font-semibold uppercase tracking-[0.16em] text-slate-400 mb-5">
+              <h3 className="font-display text-xs font-semibold uppercase tracking-[0.16em] text-slate-400 mb-4">
                 Services
               </h3>
-              <ul className="space-y-3 text-sm">
+              <ul className="space-y-2.5 text-sm">
                 <li>
-                  <Link
-                    to="/services"
-                    className="link-underline text-slate-200 hover:text-white transition-colors"
-                  >
+                  <Link to="/services" className="link-underline text-slate-200 hover:text-white">
                     All Services
                   </Link>
                 </li>
@@ -96,7 +84,7 @@ export default function Footer() {
                   <li key={cat.slug}>
                     <Link
                       to={`/services/${cat.slug}`}
-                      className="link-underline text-slate-400 hover:text-white transition-colors"
+                      className="link-underline text-slate-400 hover:text-white"
                     >
                       {cat.title}
                     </Link>
@@ -106,87 +94,60 @@ export default function Footer() {
             </div>
 
             <div>
-              <h3 className="font-display text-xs font-semibold uppercase tracking-[0.16em] text-slate-400 mb-5">
-                Company
+              <h3 className="font-display text-xs font-semibold uppercase tracking-[0.16em] text-slate-400 mb-4">
+                Pages
               </h3>
-              <ul className="space-y-3 text-sm">
+              <ul className="space-y-2.5 text-sm">
                 <li>
-                  <Link
-                    to="/about"
-                    className="link-underline text-slate-300 hover:text-white transition-colors"
-                  >
+                  <Link to="/about" className="link-underline text-slate-300 hover:text-white">
                     About Us
                   </Link>
                 </li>
                 <li>
-                  <Link
-                    to="/portfolio"
-                    className="link-underline text-slate-300 hover:text-white transition-colors"
-                  >
+                  <Link to="/portfolio" className="link-underline text-slate-300 hover:text-white">
                     Portfolio
                   </Link>
                 </li>
                 <li>
-                  <Link
-                    to="/careers"
-                    className="link-underline text-slate-300 hover:text-white transition-colors"
-                  >
+                  <Link to="/careers" className="link-underline text-slate-300 hover:text-white">
                     Careers
                   </Link>
                 </li>
                 <li>
-                  <Link
-                    to="/feedback"
-                    className="link-underline text-slate-300 hover:text-white transition-colors"
-                  >
+                  <Link to="/feedback" className="link-underline text-slate-300 hover:text-white">
                     Feedback
                   </Link>
                 </li>
                 <li>
-                  <Link
-                    to="/contact"
-                    className="link-underline text-slate-300 hover:text-white transition-colors"
-                  >
-                    Contact Us
+                  <Link to="/contact" className="link-underline text-slate-300 hover:text-white">
+                    Contact
                   </Link>
                 </li>
               </ul>
             </div>
           </div>
 
-          {/* Offices Grid */}
           <div className="lg:col-span-7 lg:pl-8">
-            <h3 className="font-display text-xs font-semibold uppercase tracking-[0.16em] text-slate-400 mb-5">
-              Reference Office Locations
+            <h3 className="font-display text-xs font-semibold uppercase tracking-[0.16em] text-slate-400 mb-4">
+              Reference Offices
             </h3>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
               {OFFICES.map((office) => (
-                <div
-                  key={office.id}
-                  className="rounded-2xl border border-white/10 bg-white/[0.02] p-4 flex flex-col justify-between"
-                >
-                  <div>
-                    <div className="flex items-center justify-between gap-2 mb-2">
-                      <span className="font-display text-sm font-bold text-white">
-                        {office.city}
-                      </span>
-                      <span className="rounded-full bg-white/10 px-2 py-0.5 text-[10px] font-medium text-slate-300">
-                        {office.label === 'Headquarters' ? 'HQ' : 'Branch'}
-                      </span>
-                    </div>
-                    <p className="text-xs leading-relaxed text-slate-400">
-                      {office.address}
-                    </p>
-                  </div>
+                <div key={office.id} className="space-y-1.5">
+                  <p className="font-display text-sm font-bold text-white">
+                    {office.city}
+                  </p>
+                  <p className="text-xs leading-relaxed text-slate-400">
+                    {office.address}
+                  </p>
                   <a
                     href={office.mapsQuery}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-4 inline-flex items-center gap-1 text-[11px] font-semibold text-[#F59E0B] hover:text-white transition-colors"
+                    className="inline-flex items-center gap-1 pt-1 text-[11px] font-semibold text-[#F59E0B] hover:text-white transition-colors"
                   >
                     <MapPin className="w-3 h-3" />
-                    View Map
-                    <ArrowUpRight className="w-3 h-3" />
+                    Map
                   </a>
                 </div>
               ))}
@@ -202,15 +163,11 @@ export default function Footer() {
           </p>
         </div>
 
-        {/* Bottom Legal & Back-to-Top Bar */}
-        <div className="pt-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-5 text-xs text-slate-400">
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-            <p className="text-slate-300">
-              © {year} Portfolio Redesign Concept (Brandesk Reference).
-            </p>
-            <span className="hidden sm:inline text-slate-700">|</span>
-            <span>Demo &amp; Portfolio Showcase</span>
-          </div>
+        {/* Bottom Legal & Back-to-Top */}
+        <div className="pt-7 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-xs text-slate-400">
+          <p className="text-slate-300">
+            © {year} Portfolio Redesign Concept. Brandesk Reference Showcase.
+          </p>
 
           <div className="flex flex-wrap items-center gap-5">
             <Link to="/privacy-policy" className="hover:text-white transition-colors">
